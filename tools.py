@@ -5,8 +5,6 @@ from langchain_tavily import TavilySearch
 
 load_dotenv()
 
-_tavily = TavilySearch(max_results=5)
-
 # This tool fetches currency, latest price, market cap, and trading volume from Yahoo Finance
 @tool
 def get_stock_info(ticker: str) -> dict:
@@ -119,7 +117,8 @@ def get_historical_price(ticker: str, period: str = "1y") -> dict:
 def web_search(query: str) -> dict:
     """Search the web for real-time financial news, earnings announcements, and market events."""
     try:
-        return _tavily.invoke({"query": query})
+        tavily = TavilySearch(max_results=5)
+        return tavily.invoke({"query": query})
     except Exception as e:
         return {"error": f"Search failed: {str(e)}"}
 
