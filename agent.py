@@ -8,7 +8,7 @@ from tools import all_tools
 
 
 def get_system_prompt() -> SystemMessage:
-    today = datetime.now().strftime("%Y-%m-%d")
+    today = datetime.now()
     return SystemMessage(
         content=f"""You are a helpful stock research assistant. Today's date is {today}.
 

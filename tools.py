@@ -5,7 +5,6 @@ from langchain_tavily import TavilySearch
 
 load_dotenv()
 
-# This tool fetches currency, latest price, market cap, and trading volume from Yahoo Finance
 @tool
 def get_stock_info(ticker: str) -> dict:
     """
@@ -34,9 +33,6 @@ def get_stock_info(ticker: str) -> dict:
         return {"error": f"Failed to fetch stock info for '{ticker}': {str(e)}"}
 
 
-
-#
-#
 @tool
 def get_dividends_and_splits(ticker: str) -> dict:
     """
@@ -74,11 +70,8 @@ def get_dividends_and_splits(ticker: str) -> dict:
         return {"error": f"Failed to fetch dividends/splits for '{ticker}': {str(e)}"}
 
 
-
-#
-#
 @tool
-def get_historical_price(ticker: str, period: str = "1y") -> dict:
+def get_historical_price(ticker: str, period: str) -> dict:
     """
     Get historical price summary and total return for a stock or index over a time period.
     Valid periods: '1mo', '3mo', '6mo', '1y', '2y', '5y', 'max'.
@@ -90,7 +83,7 @@ def get_historical_price(ticker: str, period: str = "1y") -> dict:
         hist = stock.history(period=period)
 
         if hist.empty:
-            return{"error":f"No historical data found for '{ticker}' with period '{period}'."}
+            return {"error": f"No historical data found for '{ticker}' with period '{period}'."}
 
         start_price = float(hist["Close"].iloc[0])
         end_price = float(hist["Close"].iloc[-1])
@@ -110,9 +103,6 @@ def get_historical_price(ticker: str, period: str = "1y") -> dict:
     except Exception as e:
         return {"error": f"Failed to fetch historical prices for '{ticker}': {str(e)}"}
 
-
-#
-#
 @tool
 def web_search(query: str) -> dict:
     """Search the web for real-time financial news, earnings announcements, and market events."""
@@ -121,6 +111,15 @@ def web_search(query: str) -> dict:
         return tavily.invoke({"query": query})
     except Exception as e:
         return {"error": f"Search failed: {str(e)}"}
+    
+# def web_search(query):
+#     search = TavilySearch(max_results=5)
+#     result = search.invoke({"query": query})
+
+#     if result:
+#         return result
+#     else:
+#         return "No search results found."
 
 
 @tool
@@ -139,6 +138,7 @@ def calculate_roi(initial_investment: float, final_value: float) -> dict:
         "roi_percent": round(roi_pct, 2),
     }
 
+
 @tool
 def calculate_cagr(start_value: float, end_value: float, years: float) -> dict:
     """Calculate Compound Annual Growth Rate (CAGR) percentage over a number of years."""
@@ -153,6 +153,7 @@ def calculate_cagr(start_value: float, end_value: float, years: float) -> dict:
         "years": years,
         "cagr_percent": round(cagr, 2),
     }
+
 
 @tool
 def calculate_pnl(buy_price: float, sell_price: float, quantity: float) -> dict:
@@ -172,6 +173,7 @@ def calculate_pnl(buy_price: float, sell_price: float, quantity: float) -> dict:
         "pnl_percent": round(pnl_pct, 2),
         "status": "Profit" if pnl > 0 else ("Loss" if pnl < 0 else "Break-even"),
     }
+
 
 @tool
 def calculate_compound_interest(
